@@ -1,0 +1,17 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# Free services sleep after 15 minutes idle and reset their data on restart,
+# so the online demo always starts with fresh sample data.
+services:
+  - type: web
+    name: land-acquisition-monitor
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false        # you paste your key in the Render dashboard
+      - key: MONITOR_INTERVAL_SECONDS
+        value: "300"
